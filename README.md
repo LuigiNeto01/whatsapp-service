@@ -6,18 +6,13 @@ API REST Spring Boot para enfileirar e enviar mensagens WhatsApp via Evolution A
 
 ```powershell
 New-Item -ItemType Directory -Force bucket
-$env:DB_URL='jdbc:postgresql://localhost:5432/whatsapp_service'
-$env:DB_USER='postgres'
-$env:DB_PASSWORD='postgres'
-$env:EVOLUTION_URL='http://localhost:8081'
-$env:EVOLUTION_API_KEY='local-evolution-api-key-123'
-$env:EVOLUTION_INSTANCE='default'
-$env:JWT_SECRET='local-jwt-secret-min-32-chars-123'
-docker compose up -d
-.\mvnw.cmd spring-boot:run
+Copy-Item .env.example .env -Force
+docker compose up -d --build
 ```
 
+API: `http://localhost:8080`
 Actuator: `GET /actuator/health`
+Evolution Manager: `http://localhost:8081/manager`
 
 Usuarios sao mantidos pelo banco. Para teste local, crie um usuario na tabela `whatservice.usuarios`.
 
@@ -73,6 +68,18 @@ Script legado de teste rapido:
 
 ```powershell
 python .\script\test_send.py --numero "+5561999431956" --mensagem "teste"
+```
+
+Consultar mensagem por id:
+
+```powershell
+python .\script\get_message.py --id 1
+```
+
+Listar mensagens por status:
+
+```powershell
+python .\script\get_message.py --status PENDENTE
 ```
 
 ## Configuracao
