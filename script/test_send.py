@@ -33,7 +33,7 @@ def post_form(url, fields, headers=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://localhost:8080")
-    parser.add_argument("--numero", required=True, help="Formato: +55DDDNÚMERO")
+    parser.add_argument("--numero", required=True, help="Formato: +55DDDNUMERO")
     parser.add_argument("--mensagem", default="Teste de envio via whatsapp-service")
     args = parser.parse_args()
 
@@ -56,5 +56,5 @@ if __name__ == "__main__":
         print(exc.read().decode("utf-8", errors="replace"), file=sys.stderr)
         raise SystemExit(1)
     except urllib.error.URLError as exc:
-        print(f"API indisponivel: {exc.reason}. Suba com: .\\mvnw.cmd spring-boot:run", file=sys.stderr)
+        print(f"API indisponivel: {exc.reason}. Suba com: docker compose up -d --build", file=sys.stderr)
         raise SystemExit(1)

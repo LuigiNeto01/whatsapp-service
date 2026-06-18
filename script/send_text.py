@@ -33,7 +33,7 @@ def main():
     parser.add_argument("--base-url", default="http://localhost:8080")
     parser.add_argument("--usuario", default="LuigiNeto")
     parser.add_argument("--senha", default="1324")
-    parser.add_argument("--numero", required=True, help="Formato: +55DDDNÚMERO")
+    parser.add_argument("--numero", required=True, help="Formato: +55DDDNUMERO")
     parser.add_argument("--mensagem", required=True)
     args = parser.parse_args()
 
