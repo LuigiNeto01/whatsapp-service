@@ -1,6 +1,7 @@
 HELP.md
 target/
 bucket/
+.env
 *.log
 __pycache__/
 .mvn/wrapper/maven-wrapper.jar

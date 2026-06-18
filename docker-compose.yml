@@ -1,4 +1,37 @@
 services:
+  whatsapp-service:
+    build: .
+    image: whatsapp-service:local
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/whatsapp_service
+      DB_USER: ${DB_USER:?DB_USER obrigatoria}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD obrigatoria}
+      EVOLUTION_URL: http://evolution-api:8080
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY:?EVOLUTION_API_KEY obrigatoria}
+      EVOLUTION_INSTANCE: ${EVOLUTION_INSTANCE:-default}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET obrigatoria}
+      BUCKET_DIR: /app/bucket
+      PROCESSOR_DELAY: ${PROCESSOR_DELAY:-5m}
+      PROCESSING_TIMEOUT: ${PROCESSING_TIMEOUT:-10m}
+      ERROR_RETRY_DELAY: ${ERROR_RETRY_DELAY:-5m}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      RATE_LIMIT_SEND_PER_MINUTE: ${RATE_LIMIT_SEND_PER_MINUTE:-60}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_PREFIX: ${S3_PREFIX:-}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./bucket:/app/bucket
+    depends_on:
+      postgres:
+        condition: service_healthy
+      evolution-api:
+        condition: service_started
+
   postgres:
     image: postgres:16
     environment:
@@ -9,6 +42,11 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d whatsapp_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   evolution-api:
     image: evoapicloud/evolution-api:v2.3.0
@@ -25,7 +63,8 @@ services:
     volumes:
       - evolution_instances:/evolution/instances
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:
