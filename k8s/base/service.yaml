@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: whatsapp-service
+  labels:
+    app: whatsapp-service
+spec:
+  type: ClusterIP
+  selector:
+    app: whatsapp-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

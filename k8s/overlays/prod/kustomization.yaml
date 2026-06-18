@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: prod
+namePrefix: prod-
+
+resources:
+  - ../../base
+  - configmap.yaml
+  - secret.yaml
+
+patches:
+  - path: replica-patch.yaml
+  - path: resources-patch.yaml
+  - path: service-patch.yaml
+
+images:
+  - name: whatsapp-service
+    newName: whatsapp-service
+    newTag: prod
